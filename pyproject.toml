@@ -1,0 +1,32 @@
+[project]
+name = "lj"
+version = "0.1.0"
+description = "Lennard-Jones pair potential — JAX (autodiff + analytic) + ASE + matscipy"
+readme = "README.md"
+authors = [
+    { name = "James Kermode", email = "james.kermode@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "ase>=3.28.0",
+    "jax[cpu]>=0.10.0",
+    "matscipy>=1.2.0",
+    "numpy>=2.4.4",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.6,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+    "pytest-benchmark>=5.2.3",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "benchmark: performance benchmark (use --benchmark-only to run alone)",
+]
